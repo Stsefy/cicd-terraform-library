@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебная электронная библиотека — каталог книг с поиском и добавлением записей.">
+  <title>Книжная полка — электронная библиотека</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app-core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Книжная полка — главная">
+      <span class="brand-mark">К</span>
+      <span>книжная<span class="brand-light">полка</span></span>
+    </a>
+    <span class="top-note">ТВОЯ ЛИЧНАЯ БИБЛИОТЕКА</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">КОЛЛЕКЦИЯ ИСТОРИЙ</p>
+        <h1>Книги, к которым<br><em>хочется вернуться.</em></h1>
+        <p class="hero-description">Собирай любимые произведения, находи следующую книгу и веди собственный каталог.</p>
+        <a class="hero-link" href="#catalog">Перейти к каталогу <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="book book-one"><span>451°</span></div>
+        <div class="book book-two"><span>ДЮНА</span></div>
+        <div class="book book-three"><span>МАЛЕНЬКИЙ<br>ПРИНЦ</span></div>
+        <div class="art-caption">READ<br>MORE.</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Статистика библиотеки">
+      <div class="stat-card"><span class="stat-label">КНИГ В КАТАЛОГЕ</span><strong id="stat-total">—</strong></div>
+      <div class="stat-card"><span class="stat-label">РАЗНЫХ ЖАНРОВ</span><strong id="stat-genres">—</strong></div>
+      <div class="stat-card"><span class="stat-label">ДОБАВЛЕНО ТОБОЙ</span><strong id="stat-added">—</strong></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h2>Каталог книг</h2></div>
+        <span class="catalog-count" id="result-count">Загрузка…</span>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Поиск по названию, автору или жанру</span>
+          <input id="search-input" type="search" placeholder="Найти книгу или автора…" autocomplete="off">
+        </label>
+        <label class="filter-label" for="genre-filter">Жанр</label>
+        <select id="genre-filter"><option value="all">Все жанры</option></select>
+      </div>
+
+      <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>Ничего не нашлось. Попробуй изменить запрос или добавь новую книгу.</p>
+    </section>
+
+    <section class="add-section" id="add-book">
+      <div class="add-intro">
+        <p class="eyebrow">ПОПОЛНИ КОЛЛЕКЦИЮ</p>
+        <h2>Добавь свою<br><em>следующую историю.</em></h2>
+        <p>Новая книга сохранится в этом браузере. Можно добавить любое произведение, которое хочется не потерять.</p>
+      </div>
+      <form class="book-form" id="book-form">
+        <label>Название книги<input name="title" required maxlength="120" placeholder="Например, Дюна"></label>
+        <label>Автор<input name="author" required maxlength="100" placeholder="Имя и фамилия автора"></label>
+        <div class="form-row">
+          <label>Год издания<input name="year" type="number" min="1" max="2100" placeholder="1965"></label>
+          <label>Жанр<input name="genre" maxlength="60" placeholder="Фантастика"></label>
+        </div>
+        <button class="submit-button" type="submit">Добавить книгу <span aria-hidden="true">＋</span></button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><span>КНИЖНАЯ ПОЛКА · УЧЕБНЫЙ CI/CD ПРОЕКТ</span><span>СДЕЛАНО С ЛЮБОВЬЮ К ЧТЕНИЮ</span></footer>
+</body>
+</html>
